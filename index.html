@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SWA GYM">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>SWA GYM</title>
+<style>
+:root{--bg:#090b10;--panel:#121720;--panel2:#171e29;--line:#252e3b;--muted:#8b97a8;--text:#f4f6fa;--accent:#c6ff4d;--accent2:#9ed52d;--red:#ff7777;--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#202b19 0,transparent 35%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px 20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.brand{font-size:20px;font-weight:900;letter-spacing:1.8px}.brand span{color:var(--accent)}
+.kicker{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+.avatar{width:42px;height:42px;border-radius:14px;background:#202a17;color:var(--accent);display:grid;place-items:center;font-weight:900;border:1px solid #3c5120}
+h1{font-size:29px;line-height:1.1;margin:0 0 8px;letter-spacing:-.8px}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0}
+.sub{color:var(--muted);margin:0 0 20px;font-size:13px}
+.hero{background:linear-gradient(135deg,#1b2514,#121720 70%);border:1px solid #344326;border-radius:24px;padding:20px;margin-bottom:17px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:160px;height:160px;border:1px solid #3a5125;border-radius:50%;right:-65px;top:-55px;box-shadow:0 0 0 20px #9ed52d08,0 0 0 42px #9ed52d06}
+.hero .eyebrow{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:1.7px;margin-bottom:12px}
+.hero strong{font-size:24px;display:block;max-width:240px;line-height:1.15;margin-bottom:8px}
+.hero p{font-size:12px;color:#b7c1ae;margin:0 0 17px}
+.btn{border:0;background:var(--accent);color:#10150a;padding:12px 16px;border-radius:12px;font-weight:850;font-size:13px}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 22px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px}
+.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:9px}
+.stat b{font-size:22px;letter-spacing:-.5px}.stat em{font-style:normal;color:var(--accent);font-size:10px;display:block;margin-top:4px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.section-head button{background:none;border:0;color:var(--accent);font-size:12px;font-weight:700}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick .card{display:flex;gap:12px;align-items:center;padding:14px}
+.ico{width:38px;height:38px;border-radius:12px;background:#202a17;color:var(--accent);display:grid;place-items:center;font-size:18px}
+.quick small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0c1017ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+.navinner{width:min(100%,520px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.navitem{border:0;background:none;color:#778394;padding:7px 2px;border-radius:12px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.navitem span{font-size:19px}.navitem.active{color:var(--accent);background:#c6ff4d10}
+.page{display:none}.page.active{display:block}
+.exercise{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.exercise:last-child{border:0}.exercise p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.pill{font-size:10px;padding:6px 9px;border-radius:99px;background:#202a17;color:var(--accent);white-space:nowrap}
+input,select{background:#0d121a;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);width:100%;outline:none}
+label{display:block;color:var(--muted);font-size:11px;margin:12px 0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exercise-log{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:15px;margin:10px 0}
+.exercise-log .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.exercise-log label{margin-top:0}.exercise-log input{padding:10px}
+.full{width:100%;margin-top:14px}
+.empty{padding:28px 15px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px;font-size:13px}
+.historyitem{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.historyitem small{display:block;color:var(--muted);margin-top:5px}
+.barwrap{height:9px;background:#252e3b;border-radius:99px;overflow:hidden;margin:12px 0 5px}.bar{height:100%;background:var(--accent);border-radius:99px;width:0}
+.note{font-size:11px;color:var(--muted);line-height:1.5}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#e5ffb7;color:#18200c;padding:11px 16px;border-radius:99px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
+@media(min-width:600px){.app{padding-top:34px}.hero{padding:25px}.stats{gap:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">SWA <span>GYM</span></div><div class="kicker">Train with intention</div></div><div class="avatar">S</div></header>
+
+<section id="dashboard" class="page active">
+  <h1>Build strength.<br><span style="color:var(--accent)">Track progress.</span></h1>
+  <p class="sub">Satu sesi, satu langkah lebih kuat.</p>
+  <div class="hero">
+    <div class="eyebrow">YOUR TRAINING SPACE</div>
+    <strong>Siap untuk sesi berikutnya?</strong>
+    <p>Catat latihanmu. Biarkan progres bicara.</p>
+    <button class="btn" onclick="startWorkout()">MULAI WORKOUT&nbsp; ↗</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>Total sesi</small><b id="totalSessions">0</b><em>tersimpan</em></div>
+    <div class="stat"><small>Minggu ini</small><b id="weekSessions">0</b><em>hari latihan</em></div>
+    <div class="stat"><small>Berat badan</small><b id="latestWeight">—</b><em>kg · terakhir</em></div>
+  </div>
+  <div class="section-head"><h2>Quick access</h2></div>
+  <div class="quick">
+    <div class="card" onclick="showPage('workout')"><div class="ico">＋</div><div><b>Workout</b><small>Catat sesi baru</small></div></div>
+    <div class="card" onclick="showPage('progress')"><div class="ico">↗</div><div><b>Progress</b><small>Lihat perkembangan</small></div></div>
+  </div>
+  <div class="section-head"><h2>Aktivitas terakhir</h2><button onclick="showPage('history')">Lihat semua</button></div>
+  <div id="recentActivity" class="empty">Belum ada sesi latihan. Workout pertamamu dimulai dari sini.</div>
+</section>
+
+<section id="workout" class="page">
+  <h1>Workout log</h1><p class="sub">Rekam latihan dengan rapi. Fokus pada kualitas setiap set.</p>
+  <div class="card">
+    <label>Nama sesi</label><input id="sessionName" placeholder="Contoh: Pull day / Upper body">
+    <div class="row">
+      <div><label>Tanggal</label><input id="sessionDate" type="date"></div>
+      <div><label>Durasi (menit)</label><input id="duration" type="number" min="1" placeholder="60"></div>
+    </div>
+  </div>
+  <div class="section-head"><h2>Daftar latihan</h2><button onclick="addExercise()">＋ Tambah latihan</button></div>
+  <div id="exerciseList"></div>
+  <button class="btn full" onclick="saveWorkout()">SIMPAN WORKOUT</button>
+  <p class="note">Tips: isi beban dalam kg. Untuk mesin assisted, catat angka bantuan sesuai tampilan mesin agar progresmu konsisten.</p>
+</section>
+
+<section id="history" class="page">
+  <h1>Training history</h1><p class="sub">Semua sesi yang pernah kamu simpan.</p>
+  <div id="historyList" class="card"><div class="empty">Belum ada riwayat latihan.</div></div>
+</section>
+
+<section id="progress" class="page">
+  <h1>Your progress</h1><p class="sub">Kekuatan dibangun dari konsistensi yang bisa dilacak.</p>
+  <div class="card">
+    <h2>Berat badan</h2>
+    <div class="row"><div><label>Berat saat ini (kg)</label><input id="weightInput" type="number" step=".1" placeholder="Contoh: 104"></div><div><label>Target (kg)</label><input id="targetInput" type="number" step=".1" placeholder="Contoh: 90"></div></div>
+    <button class="btn full" onclick="saveWeight()">SIMPAN BERAT</button>
+    <div id="weightProgress" style="margin-top:17px"></div>
+  </div>
+  <div class="section-head"><h2>Riwayat berat</h2></div><div id="weightHistory" class="card"><div class="empty">Belum ada data berat badan.</div></div>
+  <div class="section-head"><h2>Catatan progres</h2></div>
+  <div class="card"><p class="note">Bandingkan beban, repetisi, dan teknik dari waktu ke waktu. Kenaikan angka bukan satu-satunya tanda progres. Gerakan yang lebih terkontrol dan recovery yang baik juga penting.</p></div>
+</section>
+
+<section id="tutorials" class="page">
+  <h1>Exercise library</h1><p class="sub">Pelajari tekniknya dulu. Lalu angkat dengan percaya diri.</p>
+  <div class="card" style="margin-bottom:14px">
+    <label>Cari nama latihan</label><input id="tutorialSearch" placeholder="Contoh: lat pulldown, chest press..." oninput="renderTutorials()">
+    <label>Kelompok otot</label>
+    <select id="tutorialGroup" onchange="renderTutorials()">
+      <option value="all">Semua latihan</option><option>Back</option><option>Chest</option><option>Shoulders</option><option>Arms</option><option>Legs</option><option>Core & Carry</option>
+    </select>
+  </div>
+  <div id="tutorialList"></div>
+  <p class="note">Video dibuka melalui YouTube. Pilih demonstrasi yang memperlihatkan posisi awal, fase menarik/mendorong, dan posisi akhir dengan jelas. Cocokkan juga jenis mesin di gym-mu.</p>
+</section>
+</div>
+<nav><div class="navinner">
+<button class="navitem active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
+<button class="navitem" data-page="workout" onclick="showPage('workout')"><span>＋</span>Workout</button>
+<button class="navitem" data-page="history" onclick="showPage('history')"><span>▤</span>History</button>
+<button class="navitem" data-page="progress" onclick="showPage('progress')"><span>↗</span>Progress</button>
+<button class="navitem" data-page="tutorials" onclick="showPage('tutorials')"><span>▶</span>Learn</button>
+</div></nav>
+<div id="toast" class="toast">Tersimpan</div>
+<script>
+const KEY='swaGym.v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"sessions":[],"weights":[],"target":90}');
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='dashboard')renderDashboard();if(id==='history')renderHistory();if(id==='progress')renderProgress();window.scrollTo(0,0)}
+function startWorkout(){showPage('workout');if(!$('sessionDate').value)$('sessionDate').value=today();if(!$('sessionName').value)$('sessionName').focus()}
+function addExercise(name='',sets=3,reps=12,weight=''){const wrap=document.createElement('div');wrap.className='exercise-log';wrap.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><input class="exname" placeholder="Nama latihan / mesin" value="${escapeHtml(name)}" style="font-weight:700"><button class="btn ghost remove" style="padding:8px 10px">Hapus</button></div><div class="fields"><div><label>Set</label><input class="sets" type="number" min="1" value="${sets}"></div><div><label>Repetisi</label><input class="reps" type="number" min="1" value="${reps}"></div><div><label>Beban (kg)</label><input class="weight" type="number" min="0" step=".5" value="${weight}" placeholder="0"></div></div>`;wrap.querySelector('.remove').onclick=()=>wrap.remove();$('exerciseList').appendChild(wrap)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveWorkout(){const exercises=[...document.querySelectorAll('.exercise-log')].map(x=>({name:x.querySelector('.exname').value.trim(),sets:+x.querySelector('.sets').value||0,reps:+x.querySelector('.reps').value||0,weight:+x.querySelector('.weight').value||0})).filter(x=>x.name);if(!exercises.length){toast('Tambahkan minimal satu latihan');return}const session={id:Date.now(),name:$('sessionName').value.trim()||'Workout',date:$('sessionDate').value||today(),duration:+$('duration').value||0,exercises};data.sessions.unshift(session);persist();$('sessionName').value='';$('duration').value='';$('exerciseList').innerHTML='';$('sessionDate').value=today();addExercise();toast('Workout berhasil disimpan');showPage('history')}
+function renderDashboard(){$('totalSessions').textContent=data.sessions.length;const d=new Date();const start=new Date(d);start.setDate(d.getDate()-6);$('weekSessions').textContent=data.sessions.filter(s=>new Date(s.date+'T00:00:00')>=start).length;$('latestWeight').textContent=data.weights.length?data.weights[data.weights.length-1].weight:'—';const s=data.sessions[0];$('recentActivity').className=s?'card':'empty';$('recentActivity').innerHTML=s?`<b>${escapeHtml(s.name)}</b><div class="note" style="margin-top:6px">${s.date} · ${s.exercises.length} latihan · ${s.duration||'—'} menit</div>`:'Belum ada sesi latihan. Workout pertamamu dimulai dari sini.'}
+function renderHistory(){const el=$('historyList');if(!data.sessions.length){el.innerHTML='<div class="empty">Belum ada riwayat latihan.</div>';return}el.innerHTML=data.sessions.map(s=>`<div class="historyitem"><div><b>${escapeHtml(s.name)}</b><small>${s.date} · ${s.exercises.length} latihan · ${s.duration||'—'} menit</small><small>${s.exercises.map(e=>escapeHtml(e.name)+' ('+e.sets+'×'+e.reps+', '+e.weight+' kg)').join(' · ')}</small></div><button class="btn ghost" onclick="deleteSession(${s.id})" style="align-self:flex-start;padding:7px 9px">Hapus</button></div>`).join('')}
+function deleteSession(id){if(confirm('Hapus sesi ini?')){data.sessions=data.sessions.filter(s=>s.id!==id);persist();renderHistory();renderDashboard()}}
+function saveWeight(){const w=+$('weightInput').value,t=+$('targetInput').value||data.target;if(!w||w<20||w>400){toast('Masukkan berat yang valid');return}data.weights.push({date:today(),weight:w});data.target=t;persist();$('weightInput').value='';toast('Berat badan tersimpan');renderProgress();renderDashboard()}
+function renderProgress(){const latest=data.weights[data.weights.length-1];$('targetInput').value=data.target||'';if(latest){const pct=Math.max(0,Math.min(100,((latest.weight-data.target)/(latest.weight-data.target+1))*100));$('weightProgress').innerHTML=`<div style="display:flex;justify-content:space-between"><span class="note">Terakhir: <b style="color:var(--text)">${latest.weight} kg</b></span><span class="note">Target: <b style="color:var(--accent)">${data.target} kg</b></span></div><div class="barwrap"><div class="bar" style="width:${Math.max(8,Math.min(100,100-(latest.weight-data.target)*2))}%"></div></div><p class="note">${latest.weight>data.target?(latest.weight-data.target).toFixed(1)+' kg menuju target.':'Target tercapai atau terlampaui. Pertahankan kebiasaan baikmu!'}</p>`}else $('weightProgress').innerHTML='<p class="note">Simpan data pertama untuk mulai melihat perjalananmu.</p>';const wh=$('weightHistory');wh.innerHTML=data.weights.length?data.weights.slice().reverse().map(x=>`<div class="historyitem"><b>${x.weight} kg</b><small>${x.date}</small></div>`).join(''):'<div class="empty">Belum ada data berat badan.</div>'}
+
+const tutorials = [
+ {name:'Lat Pulldown',group:'Back',muscles:'Latissimus dorsi, biceps, mid-back',setup:'Atur bantalan paha agar tubuh stabil. Pegang bar sedikit lebih lebar dari bahu dan duduk tegak.',steps:'Tarik bahu ke bawah, arahkan siku ke sisi tubuh, bawa bar ke area dada atas. Kembalikan perlahan sampai lengan memanjang tanpa kehilangan kontrol.',cues:'Dada terbuka; badan tidak mengayun; jangan menarik bar ke belakang leher.',mistakes:'Mengayun badan, menarik dengan pergelangan tangan, atau mengangkat bahu ke telinga.'},
+ {name:'Assisted Pull-Up (Close Grip)',group:'Back',muscles:'Lats, biceps, lower traps',setup:'Pilih beban bantuan yang memungkinkan gerakan terkontrol. Pegang handle netral/close grip dan posisikan lutut atau kaki pada platform.',steps:'Mulai dari lengan memanjang dengan bahu tetap aktif. Tarik siku ke bawah hingga dagu mendekati tinggi handle, lalu turun perlahan.',cues:'Pikirkan siku bergerak ke arah pinggang; badan stabil; rentang gerak nyaman.',mistakes:'Menendang platform, memantul, atau melepas bahu sepenuhnya di posisi bawah.'},
+ {name:'Assisted Pull-Up (Wide Grip)',group:'Back',muscles:'Lats, teres major, biceps',setup:'Atur bantuan dan pegang bar sedikit lebih lebar dari bahu, bukan selebar mungkin.',steps:'Tarik tubuh ke atas dengan siku bergerak ke bawah. Turun perlahan sampai lengan hampir lurus.',cues:'Dada mengarah ke bar; hindari memaksa dagu melewati bar jika bahu terasa tidak nyaman.',mistakes:'Grip terlalu lebar, ayunan berlebihan, dan gerakan setengah-setengah.'},
+ {name:'Seated Cable Row',group:'Back',muscles:'Mid-back, rhomboids, lats, biceps',setup:'Duduk dengan lutut sedikit menekuk, tulang belakang netral, dan dada terbuka.',steps:'Tarik handle ke arah perut bawah dengan siku dekat badan. Remas punggung sejenak, lalu ulurkan tangan secara terkendali.',cues:'Gerakkan siku, bukan hanya tangan; jangan membulatkan pinggang.',mistakes:'Menarik terlalu tinggi, badan maju-mundur, atau bahu terangkat.'},
+ {name:'Chest Press Machine',group:'Chest',muscles:'Pectoralis major, triceps, front deltoids',setup:'Atur kursi agar handle sejajar area tengah dada. Punggung dan kepala menempel pada sandaran.',steps:'Dorong handle ke depan tanpa mengunci siku secara keras. Kembali perlahan sampai siku sedikit melewati garis badan hanya jika nyaman.',cues:'Pergelangan lurus; bahu tidak naik; hembuskan napas saat mendorong.',mistakes:'Kursi terlalu rendah/tinggi, bahu maju berlebihan, atau beban terlalu berat.'},
+ {name:'Incline Chest Press Machine',group:'Chest',muscles:'Upper chest, triceps, front deltoids',setup:'Atur sandaran/handle agar dorongan bergerak dari dada atas. Stabilkan punggung pada pad.',steps:'Dorong ke atas-depan mengikuti lintasan mesin. Turunkan dengan kontrol sampai posisi awal yang nyaman.',cues:'Jaga tulang rusuk tidak terlalu mengembang; siku mengikuti lintasan mesin.',mistakes:'Mengangkat pinggang dari sandaran atau menurunkan terlalu dalam hingga bahu tidak nyaman.'},
+ {name:'Pec Deck / Chest Fly',group:'Chest',muscles:'Pectoralis major',setup:'Atur kursi agar lengan atas sejajar dada. Siku sedikit menekuk dan tetap pada posisi itu.',steps:'Dekatkan kedua lengan di depan dada, tahan singkat, lalu buka perlahan sampai dada terasa meregang nyaman.',cues:'Gerakan memeluk; siku tidak berubah banyak; jangan memaksa rentang bahu.',mistakes:'Mengubahnya menjadi gerakan dorong atau membiarkan beban menarik lengan terlalu jauh ke belakang.'},
+ {name:'Shoulder Press Machine',group:'Shoulders',muscles:'Deltoids, triceps',setup:'Atur kursi sehingga handle mulai sekitar tinggi telinga/bahu. Punggung tetap menempel.',steps:'Dorong ke atas sampai lengan hampir lurus. Turunkan perlahan tanpa menjatuhkan beban.',cues:'Pergelangan di atas siku; perut aktif; jangan mengangkat bahu.',mistakes:'Punggung melengkung berlebihan atau handle terlalu jauh di belakang kepala.'},
+ {name:'Lateral Raise Machine',group:'Shoulders',muscles:'Lateral deltoids',setup:'Atur pad tepat di sisi lengan atas. Duduk tegak dan pegang handle ringan.',steps:'Angkat lengan ke samping hingga sekitar tinggi bahu atau sesuai rentang nyaman. Turunkan perlahan.',cues:'Siku memimpin; bahu tetap jauh dari telinga; gunakan beban ringan-terkontrol.',mistakes:'Mengayun badan, mengangkat terlalu tinggi, atau shrug.'},
+ {name:'Biceps Curl Machine',group:'Arms',muscles:'Biceps brachii, brachialis',setup:'Atur kursi agar siku sejajar poros mesin dan lengan atas tersangga pad.',steps:'Tekuk siku mengangkat handle. Turunkan perlahan sampai hampir lurus tanpa kehilangan ketegangan.',cues:'Siku tetap; pergelangan netral; jangan mengangkat bahu.',mistakes:'Mengayun badan atau mengangkat siku dari pad.'},
+ {name:'Dumbbell Hammer Curl',group:'Arms',muscles:'Brachialis, brachioradialis, biceps',setup:'Berdiri stabil dengan dumbbell di sisi tubuh, telapak saling berhadapan.',steps:'Tekuk siku mengangkat dumbbell tanpa memutar pergelangan. Turunkan perlahan.',cues:'Siku dekat badan; pergelangan lurus; hindari momentum.',mistakes:'Mengayun pinggul atau siku bergerak maju jauh.'},
+ {name:'Triceps Pushdown',group:'Arms',muscles:'Triceps brachii',setup:'Atur pulley tinggi dan pegang rope/bar. Siku dekat sisi badan, sedikit condong dari pinggul.',steps:'Luruskan siku ke bawah hingga lengan hampir lurus. Kembali perlahan sampai siku menekuk tanpa bergerak jauh.',cues:'Lengan atas relatif diam; bahu rileks; hembuskan napas saat menekan.',mistakes:'Mendorong dengan berat badan atau menggerakkan siku ke depan-belakang.'},
+ {name:'Assisted Dip',group:'Arms',muscles:'Triceps, chest, front deltoids',setup:'Atur bantuan, pegang handle, dan stabilkan tubuh pada platform. Pilih kedalaman yang nyaman untuk bahu.',steps:'Tekuk siku menurunkan tubuh secara terkendali, lalu dorong kembali sampai siku hampir lurus.',cues:'Bahu tetap terkendali; badan stabil; jangan mengejar kedalaman jika bahu terasa tertarik.',mistakes:'Turun terlalu dalam, bahu kolaps, atau memantul dari posisi bawah.'},
+ {name:'Leg Press',group:'Legs',muscles:'Quadriceps, glutes, hamstrings',setup:'Punggung dan pinggul menempel pada sandaran. Letakkan kaki kira-kira selebar bahu di platform.',steps:'Turunkan platform sampai lutut menekuk pada kedalaman yang bisa dijaga tanpa pinggul terangkat. Dorong kembali tanpa mengunci lutut keras.',cues:'Lutut mengikuti arah jari kaki; tumit tetap menempel; kontrol fase turun.',mistakes:'Pinggul menggulung dari pad, lutut masuk ke dalam, atau mengunci lutut.'},
+ {name:'Leg Extension',group:'Legs',muscles:'Quadriceps',setup:'Sejajarkan poros mesin dengan sendi lutut. Pad berada di bagian bawah tulang kering, bukan di pergelangan.',steps:'Luruskan lutut sampai hampir lurus, tahan singkat, lalu turunkan perlahan.',cues:'Punggung menempel; gerak dari lutut; jangan menghentak.',mistakes:'Setelan kursi keliru, beban terlalu berat, atau menendang beban.'},
+ {name:'Seated Leg Curl',group:'Legs',muscles:'Hamstrings',setup:'Atur poros mesin sejajar lutut dan pad tepat di atas tumit/betis bawah sesuai desain mesin.',steps:'Tekuk lutut menarik pad ke bawah/belakang. Kembali perlahan sampai kaki hampir lurus.',cues:'Pinggul tetap menempel; kontrol saat kembali.',mistakes:'Mengangkat pinggul atau menggunakan momentum.'},
+ {name:'Standing Calf Raise',group:'Legs',muscles:'Gastrocnemius, soleus',setup:'Bola kaki berada di platform, tumit bebas bergerak. Lutut lurus tetapi tidak dikunci keras.',steps:'Turunkan tumit perlahan ke rentang nyaman, lalu dorong melalui bola kaki untuk mengangkat tumit.',cues:'Jeda singkat di atas; hindari memantul.',mistakes:'Gerak terlalu pendek atau bouncing.'},
+ {name:'Farmer Carry',group:'Core & Carry',muscles:'Grip/forearms, traps, core',setup:'Pilih dumbbell yang bisa dibawa dengan postur tegak. Berdiri dengan kaki stabil.',steps:'Genggam beban, kencangkan perut, berjalan dengan langkah pendek-terkontrol. Letakkan beban dengan aman.',cues:'Bahu netral; badan tidak miring; napas tetap mengalir.',mistakes:'Membungkuk, bahu terangkat, atau memilih beban yang membuat langkah tidak stabil.'}
+];
+function renderTutorials(){
+ const q=($('tutorialSearch')?.value||'').toLowerCase(),g=$('tutorialGroup')?.value||'all';
+ const items=tutorials.filter(t=>(g==='all'||t.group===g)&&(t.name+' '+t.muscles).toLowerCase().includes(q));
+ $('tutorialList').innerHTML=items.length?items.map((t,i)=>`<div class="card" style="margin:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><span class="pill">${t.group}</span><h3 style="margin-top:9px">${t.name}</h3><p class="note">${t.muscles}</p></div><span style="font-size:22px;color:var(--accent)">▶</span></div><details style="margin-top:12px"><summary style="color:var(--accent);font-size:12px;font-weight:800;cursor:pointer">Lihat panduan teknik</summary><p class="note"><b style="color:var(--text)">1. Posisi awal</b><br>${t.setup}</p><p class="note"><b style="color:var(--text)">2. Cara melakukan</b><br>${t.steps}</p><p class="note"><b style="color:var(--text)">3. Cue penting</b><br>${t.cues}</p><p class="note"><b style="color:var(--text)">4. Hindari</b><br>${t.mistakes}</p></details><a class="btn full" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.name+' proper form exercise tutorial') }">TONTON VIDEO DEMO ↗</a></div>`).join(''):'<div class="empty">Latihan tidak ditemukan. Coba kata kunci lain.</div>';
+}
+
+$('sessionDate').value=today();addExercise();renderDashboard();renderProgress();renderTutorials();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
